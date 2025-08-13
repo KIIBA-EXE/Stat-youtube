@@ -16,7 +16,9 @@ def _get_channel_id_from_handle(api_key: str, handle: str) -> Optional[str]:
     items = res.get("items", [])
     if not items:
         return None
-    return items[0]["snippet"]["channelId"]
+    item = items[0]
+    # Préfère id.channelId; fallback sur snippet.channelId si besoin
+    return item.get("id", {}).get("channelId") or item.get("snippet", {}).get("channelId")
 
 
 def _get_uploads_playlist_id(yt, channel_id: str) -> str:
